@@ -1,0 +1,157 @@
+/* Ask Tilo — one stylesheet for all pages. Colours from the channel brand:
+   night blue #22336B / #2C4384, orange #FF8A3D, yellow #FFD34E. */
+:root {
+  --night: #22336B;
+  --night-2: #2C4384;
+  --night-deep: #18244F;
+  --orange: #FF8A3D;
+  --yellow: #FFD34E;
+  --paper: #FBFBF7;
+  --ink: #18161B;
+  --muted: #5B5F73;
+  --line: #E4E2DA;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+a { color: var(--night-2); text-underline-offset: 2px; }
+a:hover { color: var(--orange); }
+
+/* Header */
+.site-header {
+  background: var(--night);
+  border-bottom: 4px solid var(--orange);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+.brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--yellow); }
+.brand:hover { color: var(--yellow); }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.nav a:hover, .nav a[aria-current="page"] { background: var(--night-2); color: var(--yellow); }
+
+.wrap { max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+/* Hero (home page) */
+.hero {
+  background: radial-gradient(circle at 50% 30%, var(--night-2) 0%, var(--night) 55%, var(--night-deep) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 48px 0 56px;
+}
+.hero .avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid var(--yellow);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.hero h1 { font-size: 40px; line-height: 1.15; margin: 20px 0 8px; }
+.hero h1 .q { color: var(--yellow); }
+.hero p.lead { font-size: 19px; margin: 0 auto; max-width: 560px; color: #E8ECF8; }
+
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.btn {
+  display: inline-block;
+  min-width: 190px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: #F07526; color: #fff; }
+.btn-secondary { background: transparent; color: #fff; border: 2px solid var(--yellow); }
+.btn-secondary:hover { background: var(--yellow); color: var(--night); }
+
+/* Content */
+main { padding: 36px 0 48px; }
+main h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; color: var(--night); }
+main h2 { font-size: 22px; margin: 32px 0 8px; color: var(--night); }
+main h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+  vertical-align: middle;
+}
+.updated { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--yellow);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.card p:first-child { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0; }
+.grid .card { margin: 0; border-left-color: var(--orange); }
+.grid .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--night); }
+
+.placeholder { background: #FFF6DC; border: 1px dashed var(--orange); padding: 0 6px; border-radius: 6px; font-weight: 600; }
+
+/* Footer */
+.site-footer {
+  background: var(--night-deep);
+  color: #C9D0E8;
+  font-size: 15px;
+  padding: 22px 0;
+}
+.site-footer a { color: var(--yellow); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .hero { padding: 36px 0 44px; }
+  .hero .avatar { width: 128px; height: 128px; }
+  .hero h1 { font-size: 32px; }
+  main h1 { font-size: 27px; }
+  .btn { width: 100%; }
+  .brand { font-size: 18px; }
+}
